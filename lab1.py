@@ -66,7 +66,9 @@ while True:
         print("Updated sets:")
         print("A =", A)
         print("B =", B)
+
     elif choice == "4":
         print("muchayu kotyat")
+        
     else:
         print("Input error")
