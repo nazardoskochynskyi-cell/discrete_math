@@ -3,7 +3,7 @@ def generate_partitions(n):
         return [], 0
 
     result = []
-    iteration_count = 0 + 1
+    iteration_count = 1
     
     BLOCK = [0] * (n + 1)
     FORWARD = [False] * (n + 1)
@@ -70,6 +70,6 @@ if __name__ == "__main__":
     partitions, iteration_count = generate_partitions(n)
     
     print(f"Set of dividing arrays from 1 to {n}:")
-    for p in partitions:
-        print(p)
+    for i, p in enumerate(partitions, 1):
+        print(f"{i}: {p}")
     print(f"\nIterations: {iteration_count}")
