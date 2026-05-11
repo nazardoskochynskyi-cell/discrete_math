@@ -1,6 +1,7 @@
 def generate_permutations(n):
     '''Generate and print all permutations of the set (1, 2, ..., n) using the algorithm from section 1.11'''
     P = [i for i in range(1, n + 1)]
+    iteration_count = 0
 
     def B(m, i):
         '''Helpful function to determine the index for swapping based on the current values of m and i'''
@@ -14,8 +15,11 @@ def generate_permutations(n):
 
     def PERM(m):
         '''Recursive function to generate permutations'''
+        nonlocal iteration_count
+        
         if m == 1:
-            print(" ".join(str(x) for x in P))
+            iteration_count += 1
+            print(f"{iteration_count}: " + " ".join(str(x) for x in P))
         else:
             for i in range(1, m + 1):
                 PERM(m - 1)
@@ -25,5 +29,6 @@ def generate_permutations(n):
                     P[idx_to_swap], P[current_m_idx] = P[current_m_idx], P[idx_to_swap]
 
     PERM(n)
+    print(f"\nIterations: {iteration_count}")
 
 generate_permutations(4)

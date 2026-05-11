@@ -1,13 +1,10 @@
 def generate_partitions(n):
-    """
-    Generate and return all partitions of the set {1, 2, ..., n}
-    """
     if n == 0:
-        return []
+        return [], 0
 
     result = []
+    iteration_count = 0 + 1
     
-    '''Initialize arrays of size n + 1'''
     BLOCK = [0] * (n + 1)
     FORWARD = [False] * (n + 1)
     NEXT = [0] * (n + 1)
@@ -15,12 +12,11 @@ def generate_partitions(n):
 
     for i in range(1, n + 1):
         BLOCK[i] = 1
-        FORWARD[i] = True  # First all elements moving forward
+        FORWARD[i] = True
     
     NEXT[1] = 0
 
     def format_partition():
-        '''Function "helper" for better visual perseption'''
         parts = []
         curr_block = 1
         while curr_block != 0:
@@ -34,6 +30,7 @@ def generate_partitions(n):
     j = n
     
     while j > 1:
+        iteration_count += 1
         k = BLOCK[j]
         
         if FORWARD[j]: 
@@ -66,12 +63,13 @@ def generate_partitions(n):
             FORWARD[j] = not FORWARD[j]
             j -= 1
 
-    return result
+    return result, iteration_count
 
 if __name__ == "__main__":
     n = 4
-    partitions = generate_partitions(n)
+    partitions, iteration_count = generate_partitions(n)
     
     print(f"Set of dividing arrays from 1 to {n}:")
     for p in partitions:
         print(p)
+    print(f"\nIterations: {iteration_count}")
